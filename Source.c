@@ -52,6 +52,30 @@ int main() {
 		}
 		while (getchar() != '\n');
 		switch (choice) {
+		case 3: {
+			if (count == 0) {
+				printf("Буфер пуст.\n");
+				break;
+			}
+			for (int i = 0; i < count; i++) {
+				printf("|Время:%02d:%02d|Узел:%d|Отправки:%d|Скачивания:%d|\n", buffer[i].h, buffer[i].m, buffer[i].node, buffer[i].uploads, buffer[i].downloads);
+			}
+			int minutes = to_minutes(buffer[count - 1].h, buffer[count - 1].m) - to_minutes(buffer[0].h, buffer[0].m);
+			if (minutes < 0) {
+				minutes += MINUTES_IN_DAY;
+			}
+			printf("Разница во времени между последним и первым логом: %d минут, пороговое значение времени: %d\n", minutes, ARCHIVE_TIME_LIMIT);
+			printf("Текущее количество записей: %d, пороговое количество: %d\n", count, ARCHIVE_COUNT_LIMIT);
+			int max_index = findMaxUploads(buffer, count);
+			printf("Максимум отправок в буфере: %d (время %02d:%02d, узел %d)\n", buffer[max_index].uploads, buffer[max_index].h, buffer[max_index].m, buffer[max_index].node);
+			break;
+		}
+		case 4:
+			printf("Сколько всего корректных сообщений поступило: %d\n", total_received);
+			printf("Сколько записей находилось в буфере до очистки: %d\n", total_before_filter);
+			printf("Сколько записей было отсеяно как дубликаты: %d\n", total_duplicates);
+			printf("Сколько уникальных записей в итоге ушло в файл архива: %d\n", total_archived);
+			break;
 		case 6:
 			printf("Завершение работы программы\n");
 			break;
