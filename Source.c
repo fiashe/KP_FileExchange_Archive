@@ -18,6 +18,7 @@ typedef struct {
 int parseEvent(const char* line, Event* e);
 int addEvent(Event buffer[], int* count, const Event* e, int max_events);
 int to_minutes(int h, int m);
+int is_duplicate(Event a, Event b);
 int main() {
 	return 0;
 }
@@ -45,4 +46,13 @@ int addEvent(Event buffer[], int* count, const Event* e, int max_events) {
 int to_minutes(int h, int m) {
 	int mh = h * 60 + m;
 	return mh;
+}
+// Дубликат: совпадают все поля, кроме времени
+int is_duplicate(Event a, Event b) {
+	if (a.node == b.node && a.uploads == b.uploads && a.downloads == b.downloads) {
+		return 1;
+	}
+	else {
+		return 0;
+	}
 }
