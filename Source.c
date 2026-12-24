@@ -161,6 +161,28 @@ int main() {
 			printf("Сколько записей было отсеяно как дубликаты: %d\n", total_duplicates);
 			printf("Сколько уникальных записей в итоге ушло в файл архива: %d\n", total_archived);
 			break;
+		case 5: {
+			char line[100];
+			int lines_read = 0;
+			FILE* archive_file = fopen("Archive.txt", "r");
+			printf("========Содержимое файла========\n");
+			if (archive_file == NULL) {
+				printf("Ошибка чтения.\n");
+				break;
+			}
+			while (fgets(line, sizeof(line), archive_file) != NULL) {
+				printf("%s", line);
+				lines_read++;
+			}
+			if (lines_read == 0) {
+				printf("Архив пуст\n");
+			}
+			else {
+				printf("Всего строк в архиве: %d\n", lines_read);
+			}
+			fclose(archive_file);
+			break;
+		}
 		case 6:
 			printf("Завершение работы программы\n");
 			break;
