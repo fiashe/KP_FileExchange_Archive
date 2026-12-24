@@ -52,6 +52,47 @@ int main() {
 		}
 		while (getchar() != '\n');
 		switch (choice) {
+		case 2: {
+			char arr[100];
+			Event temp;
+			if (count >= MAX_EVENTS) {
+				printf("Буфер заполнен.\n");
+				break;
+			}
+			printf("Введите строку в формате: ЧЧ:ММ УЗЕЛ ОТПРАВКИ СКАЧИВАНИЯ (10:15 1 250 40)\n");
+			if (fgets(arr, sizeof(arr), stdin) == NULL) {
+				break;
+			}
+			if (parseEvent(arr, &temp) == 0) {
+				printf("Ошибка формата, лог не добавлен\n");
+				break;
+			}
+			addEvent(buffer, &count, &temp, MAX_EVENTS);
+			total_received++;
+			printf("Событие добавлено!\n");
+			if (shouldArchive(buffer, count) == 1) {
+				Event clean[MAX_EVENTS];
+				int clean_count = 0;
+				int dup_count = filter_duplicates(clean, &clean_count, buffer, count, MAX_EVENTS);
+				Event max_event = clean[findMaxUploads(clean, clean_count)];
+				sortEvents(clean, clean_count);
+				if (writeArchive("Archive.txt", clean, clean_count) == 0) {
+					total_before_filter += count;
+					total_duplicates += dup_count;
+					total_archived += clean_count;
+					printf("Успешная архивация! Получено за период: %d, дубликатов: %d, записано: %d\n", count, dup_count, clean_count);
+					printf("Максимум отправок за период: |Время:%02d:%02d|Узел:%d|Отправки:%d|Скачивания:%d|\n", max_event.h, max_event.m, max_event.node, max_event.uploads, max_event.downloads);
+					count = 0;
+				}
+				else {
+					printf("Ошибка архивации!\n");
+				}
+			}
+			else {
+				printf("Условие архивации (30 минут И 20 записей) еще не выполнено, событие остается в буфере\n");
+			}
+			break;
+		}
 		case 3: {
 			if (count == 0) {
 				printf("Буфер пуст.\n");
