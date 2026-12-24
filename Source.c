@@ -22,6 +22,7 @@ int is_duplicate(Event a, Event b);
 int filter_duplicates(Event buffer[], int* count, const Event new_events[], int new_count, int max_events);
 int readEventsFromFile(const char* filename, Event events[], int max_events, int* skipped);
 int shouldArchive(const Event buffer[], int count);
+int writeArchive(const char* filename, const Event archive[], int count);
 int main() {
 	return 0;
 }
@@ -117,4 +118,16 @@ int shouldArchive(const Event buffer[], int count) {
 	else {
 		return 0;
 	}
+}
+// Дозапись архива в конец файла
+int writeArchive(const char* filename, const Event archive[], int count) {
+	FILE* f = fopen(filename, "a");
+	if (f == NULL) {
+		return -1;
+	}
+	for (int i = 0; i < count; i++) {
+		fprintf(f, "%02d:%02d %d %d %d\n", archive[i].h, archive[i].m, archive[i].node, archive[i].uploads, archive[i].downloads);
+	}
+	fclose(f);
+	return 0;
 }
