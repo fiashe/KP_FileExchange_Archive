@@ -24,6 +24,8 @@ int readEventsFromFile(const char* filename, Event events[], int max_events, int
 int shouldArchive(const Event buffer[], int count);
 int writeArchive(const char* filename, const Event archive[], int count);
 int findMaxUploads(const Event events[], int count);
+int compareByUploads(const void* a, const void* b);
+void sortEvents(Event events[], int count);
 int main() {
 	return 0;
 }
@@ -144,4 +146,20 @@ int findMaxUploads(const Event events[], int count) {
 		}
 	}
 	return best;
+}
+// Правило сравнения для qsort: по отправкам, при равенстве - по времени
+int compareByUploads(const void* a, const void* b) {
+	const Event* first = (const Event*)a;
+	const Event* second = (const Event*)b;
+	if (first->uploads < second->uploads) {
+		return -1;
+	}
+	if (first->uploads > second->uploads) {
+		return 1;
+	}
+	return to_minutes(first->h, first->m) - to_minutes(second->h, second->m);
+}
+// Сортировка событий по возрастанию числа отправок
+void sortEvents(Event events[], int count) {
+	qsort(events, count, sizeof(Event), compareByUploads);
 }
