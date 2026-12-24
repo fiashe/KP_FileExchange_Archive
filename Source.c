@@ -18,3 +18,14 @@ typedef struct {
 int main() {
 	return 0;
 }
+// Разбор строки "ЧЧ:ММ УЗЕЛ ОТПРАВКИ СКАЧИВАНИЯ" и проверка границ полей
+int parseEvent(const char* line, Event* e) {
+	char extra;
+	int parsed = sscanf(line, "%d:%d %d %d %d %c", &e->h, &e->m, &e->node, &e->uploads, &e->downloads, &extra);
+	if (parsed == 5 && e->h >= 0 && e->h < 24 && e->m >= 0 && e->m < 60 && e->node >= 0 && e->uploads >= 0 && e->downloads >= 0) {
+		return 1;
+	}
+	else {
+		return 0;
+	}
+}
