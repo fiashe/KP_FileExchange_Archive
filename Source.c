@@ -21,6 +21,7 @@ int to_minutes(int h, int m);
 int is_duplicate(Event a, Event b);
 int filter_duplicates(Event buffer[], int* count, const Event new_events[], int new_count, int max_events);
 int readEventsFromFile(const char* filename, Event events[], int max_events, int* skipped);
+int shouldArchive(const Event buffer[], int count);
 int main() {
 	return 0;
 }
@@ -100,4 +101,20 @@ int readEventsFromFile(const char* filename, Event events[], int max_events, int
 	}
 	fclose(f);
 	return count;
+}
+// Регламент: прошло не менее 30 минут И накоплено не менее 20 записей
+int shouldArchive(const Event buffer[], int count) {
+	if (count == 0) {
+		return 0;
+	}
+	int minutes = to_minutes(buffer[count - 1].h, buffer[count - 1].m) - to_minutes(buffer[0].h, buffer[0].m);
+	if (minutes < 0) {
+		minutes = minutes + MINUTES_IN_DAY;
+	}
+	if (minutes >= ARCHIVE_TIME_LIMIT && count >= ARCHIVE_COUNT_LIMIT) {
+		return 1;
+	}
+	else {
+		return 0;
+	}
 }
