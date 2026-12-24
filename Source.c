@@ -23,6 +23,7 @@ int filter_duplicates(Event buffer[], int* count, const Event new_events[], int 
 int readEventsFromFile(const char* filename, Event events[], int max_events, int* skipped);
 int shouldArchive(const Event buffer[], int count);
 int writeArchive(const char* filename, const Event archive[], int count);
+int findMaxUploads(const Event events[], int count);
 int main() {
 	return 0;
 }
@@ -130,4 +131,17 @@ int writeArchive(const char* filename, const Event archive[], int count) {
 	}
 	fclose(f);
 	return 0;
+}
+// Поиск записи с максимальным числом отправленных файлов, возвращает индекс или -1
+int findMaxUploads(const Event events[], int count) {
+	if (count == 0) {
+		return -1;
+	}
+	int best = 0;
+	for (int i = 1; i < count; i++) {
+		if (events[i].uploads > events[best].uploads) {
+			best = i;
+		}
+	}
+	return best;
 }
