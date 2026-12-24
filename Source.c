@@ -20,6 +20,7 @@ int addEvent(Event buffer[], int* count, const Event* e, int max_events);
 int to_minutes(int h, int m);
 int is_duplicate(Event a, Event b);
 int filter_duplicates(Event buffer[], int* count, const Event new_events[], int new_count, int max_events);
+int readEventsFromFile(const char* filename, Event events[], int max_events, int* skipped);
 int main() {
 	return 0;
 }
@@ -76,4 +77,27 @@ int filter_duplicates(Event buffer[], int* count, const Event new_events[], int 
 		}
 	}
 	return dup_count;
+}
+// Чтение корректных событий из файла, в skipped - число отброшенных строк
+int readEventsFromFile(const char* filename, Event events[], int max_events, int* skipped) {
+	int count = 0;
+	char line[256];
+	*skipped = 0;
+	FILE* f = fopen(filename, "r");
+	if (f == NULL) {
+		return -1;
+	}
+	while (fgets(line, sizeof(line), f) != NULL) {
+		if (count == max_events) {
+			break;
+		}
+		if (parseEvent(line, &events[count]) == 1) {
+			count++;
+		}
+		else {
+			(*skipped)++;
+		}
+	}
+	fclose(f);
+	return count;
 }
