@@ -74,7 +74,11 @@ int main() {
 				}
 				total_received++;
 				good_strings++;
-				if (shouldArchive(buffer, count) == 1) {
+				int by_rule = shouldArchive(buffer, count);
+				if (by_rule == 1 || count >= MAX_EVENTS) {
+					if (by_rule == 0) {
+						printf("Буфер заполнен, выполняется принудительная архивация.\n");
+					}
 					Event clean[MAX_EVENTS];
 					int clean_count = 0;
 					int dup_count = filter_duplicates(clean, &clean_count, buffer, count, MAX_EVENTS);
@@ -114,7 +118,11 @@ int main() {
 			addEvent(buffer, &count, &temp, MAX_EVENTS);
 			total_received++;
 			printf("Событие добавлено!\n");
-			if (shouldArchive(buffer, count) == 1) {
+			int by_rule = shouldArchive(buffer, count);
+			if (by_rule == 1 || count >= MAX_EVENTS) {
+				if (by_rule == 0) {
+					printf("Буфер заполнен, выполняется принудительная архивация.\n");
+				}
 				Event clean[MAX_EVENTS];
 				int clean_count = 0;
 				int dup_count = filter_duplicates(clean, &clean_count, buffer, count, MAX_EVENTS);
