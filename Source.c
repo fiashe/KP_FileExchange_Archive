@@ -15,6 +15,8 @@ typedef struct {
 	int uploads;
 	int downloads;
 } Event;
+int parseEvent(const char* line, Event* e);
+int addEvent(Event buffer[], int* count, const Event* e, int max_events);
 int main() {
 	return 0;
 }
