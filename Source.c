@@ -17,6 +17,7 @@ typedef struct {
 } Event;
 int parseEvent(const char* line, Event* e);
 int addEvent(Event buffer[], int* count, const Event* e, int max_events);
+int to_minutes(int h, int m);
 int main() {
 	return 0;
 }
@@ -39,4 +40,9 @@ int addEvent(Event buffer[], int* count, const Event* e, int max_events) {
 	buffer[*count] = *e;
 	(*count)++;
 	return 1;
+}
+// Перевод времени в минуты от начала суток
+int to_minutes(int h, int m) {
+	int mh = h * 60 + m;
+	return mh;
 }
