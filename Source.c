@@ -52,6 +52,50 @@ int main() {
 		}
 		while (getchar() != '\n');
 		switch (choice) {
+		case 1: {
+			char filename[100];
+			printf("Введите имя файла для чтения (например, ../Events.txt): \n");
+			if (fgets(filename, sizeof(filename), stdin) == NULL) {
+				break;
+			}
+			filename[strcspn(filename, "\n")] = '\0';
+			Event loaded[MAX_FILE_EVENTS];
+			int skip_strings = 0;
+			int loaded_count = readEventsFromFile(filename, loaded, MAX_FILE_EVENTS, &skip_strings);
+			if (loaded_count < 0) {
+				printf("Ошибка чтения файла\n");
+				break;
+			}
+			int good_strings = 0;
+			for (int i = 0; i < loaded_count; i++) {
+				if (addEvent(buffer, &count, &loaded[i], MAX_EVENTS) == 0) {
+					printf("Буфер заполнен\n");
+					break;
+				}
+				total_received++;
+				good_strings++;
+				if (shouldArchive(buffer, count) == 1) {
+					Event clean[MAX_EVENTS];
+					int clean_count = 0;
+					int dup_count = filter_duplicates(clean, &clean_count, buffer, count, MAX_EVENTS);
+					Event max_event = clean[findMaxUploads(clean, clean_count)];
+					sortEvents(clean, clean_count);
+					if (writeArchive("Archive.txt", clean, clean_count) == 0) {
+						total_before_filter += count;
+						total_duplicates += dup_count;
+						total_archived += clean_count;
+						printf("Успешная архивация! Получено за период: %d, дубликатов: %d, записано: %d\n", count, dup_count, clean_count);
+						printf("Максимум отправок за период: |Время:%02d:%02d|Узел:%d|Отправки:%d|Скачивания:%d|\n", max_event.h, max_event.m, max_event.node, max_event.uploads, max_event.downloads);
+						count = 0;
+					}
+					else {
+						printf("Ошибка архивации!\n");
+					}
+				}
+			}
+			printf("Всего записалось логов: %d, Сколько отброшено: %d\n", good_strings, skip_strings);
+			break;
+		}
 		case 2: {
 			char arr[100];
 			Event temp;
