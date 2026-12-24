@@ -29,3 +29,12 @@ int parseEvent(const char* line, Event* e) {
 		return 0;
 	}
 }
+// Добавление события в конец массива с контролем переполнения
+int addEvent(Event buffer[], int* count, const Event* e, int max_events) {
+	if (*count >= max_events) {
+		return 0;
+	}
+	buffer[*count] = *e;
+	(*count)++;
+	return 1;
+}
