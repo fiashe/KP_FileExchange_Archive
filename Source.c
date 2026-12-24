@@ -27,6 +27,38 @@ int findMaxUploads(const Event events[], int count);
 int compareByUploads(const void* a, const void* b);
 void sortEvents(Event events[], int count);
 int main() {
+	Event buffer[MAX_EVENTS];
+	int count = 0;
+	int choice = 0;
+	int total_received = 0;
+	int total_before_filter = 0;
+	int total_duplicates = 0;
+	int total_archived = 0;
+	setlocale(LC_ALL, "RUS");
+	printf("\tЗдравствуй, пользователь!\n");
+	printf("Данная программа создана студентом первого курса ВГТУ ФИТКБ бТИИ-261 Болотовым К.Р.\n");
+	printf("для формирования и анализа архива событий сервиса файлового обмена (фильтрация дубликатов и архивация по регламенту)\n");
+	while (choice != 6) {
+		printf("============= Главное меню =================\n");
+		printf("1. Загрузить события из файла\n");
+		printf("2. Ввести событие вручную с клавиатуры\n");
+		printf("3. Показать текущий буфер и статус регламента\n");
+		printf("4. Показать статистику обработки\n");
+		printf("5. Просмотреть файл архива\n");
+		printf("6. Выход из программы\n");
+		printf("Для продолжения введите номер команды: \n");
+		if (scanf_s("%d", &choice) != 1) {
+			choice = 0;
+		}
+		while (getchar() != '\n');
+		switch (choice) {
+		case 6:
+			printf("Завершение работы программы\n");
+			break;
+		default:
+			printf("Некорректная команда, введите цифру от 1 до 6!\n");
+		}
+	}
 	return 0;
 }
 // Разбор строки "ЧЧ:ММ УЗЕЛ ОТПРАВКИ СКАЧИВАНИЯ" и проверка границ полей
